@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - View Applications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view_applications_recruiter.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-briefcase"></i>
+                JobPortal
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('app_routes.recruiter') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('app_routes.post_job') }}"><i class="fas fa-plus-circle"></i> Post Job</a></li>
+                <li><a href="{{ url_for('app_routes.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1><i class="fas fa-users"></i> Job Applications</h1>
+            <p>Review and manage applications for your posted jobs</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="job-selector">
+            <form action="{{ url_for('app_routes.view_applications_recruiter') }}" method="GET" class="selector-form">
+                <div class="selector-group">
+                    <label for="job_id"><i class="fas fa-briefcase"></i> Select Job</label>
+                    <select id="job_id" name="job_id" onchange="this.form.submit()">
+                        <option value="">-- Select a Job --</option>
+                        {% for job in jobs %}
+                        <option value="{{ job.id }}" {% if selected_job_id == job.id %}selected{% endif %}>{{ job.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        {% if applications %}
+        <div class="applications-grid">
+            {% for application in applications %}
+            <div class="application-card">
+                <div class="application-header">
+                    <div class="candidate-info">
+                        <h2><i class="fas fa-user"></i> {{ application.candidate.name }}</h2>
+                        <div class="candidate-details">
+                            <span><i class="fas fa-envelope"></i> {{ application.candidate.email }}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> {{ application.candidate.location or 'N/A' }}</span>
+                        </div>
+                    </div>
+                    <div class="status-badge status-{{ application.status.lower().replace(' ', '-') }}">
+                        <i class="fas fa-circle"></i>
+                        {{ application.status }}
+                    </div>
+                </div>
+
+                <div class="application-content">
+                    <div class="candidate-profile">
+                        <h3><i class="fas fa-id-card"></i> Profile Summary</h3>
+                        <div class="profile-details">
+                            <div class="profile-item">
+                                <strong>Skills:</strong> {{ application.candidate.skills or 'Not specified' }}
+                            </div>
+                            <div class="profile-item">
+                                <strong>Experience:</strong> {{ application.candidate.total_years_experience or 0 }} years
+                            </div>
+                            <div class="profile-item">
+                                <strong>Education:</strong> {{ application.candidate.education[:100] + '...' if application.candidate.education and application.candidate.education|length > 100 else application.candidate.education or 'Not specified' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="interview-section">
+                        <h3><i class="fas fa-calendar-check"></i> Interview Details</h3>
+                        {% if application.interview_details %}
+                        <div class="interview-scheduled">
+                            <div class="interview-info">
+                                <div class="interview-item">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span><strong>Date:</strong> {{ application.interview_details.date.strftime('%B %d, %Y') if application.interview_details.date else application.interview_details.date }}</span>
+                                </div>
+                                <div class="interview-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span><strong>Time:</strong> {{ application.interview_details.time }}</span>
+                                </div>
+                                <div class="interview-item">
+                                    <i class="fas fa-location-dot"></i>
+                                    <span><strong>Location:</strong> {{ application.interview_details.location }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="no-interview">
+                            <i class="fas fa-calendar-times"></i>
+                            <span>No interview scheduled</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if application.feedback %}
+                    <div class="feedback-section">
+                        <h3><i class="fas fa-comments"></i> Feedback</h3>
+                        <div class="feedback-content">
+                            <p>{{ application.feedback }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="application-actions">
+                    <div class="action-buttons">
+                        <form action="{{ url_for('app_routes.view_applications_recruiter') }}" method="POST" class="action-form">
+                            <input type="hidden" name="application_id" value="{{ application.id }}">
+                            <input type="hidden" name="action" value="hire">
+                            <button type="submit" class="action-btn hire-btn">
+                                <i class="fas fa-check"></i> Hire
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('app_routes.view_applications_recruiter') }}" method="POST" class="action-form">
+                            <input type="hidden" name="application_id" value="{{ application.id }}">
+                            <input type="hidden" name="action" value="reject">
+                            <button type="submit" class="action-btn reject-btn">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </form>
+                    </div>
+
+                    {% if not application.interview_scheduled %}
+                    <div class="interview-form">
+                        <h4><i class="fas fa-calendar-plus"></i> Schedule Interview</h4>
+                        <form action="{{ url_for('app_routes.view_applications_recruiter') }}" method="POST" class="schedule-form">
+                            <input type="hidden" name="application_id" value="{{ application.id }}">
+                            <input type="hidden" name="action" value="interview">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="interview_date_{{ application.id }}"><i class="fas fa-calendar-day"></i> Date</label>
+                                    <input type="date" id="interview_date_{{ application.id }}" name="interview_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="interview_time_{{ application.id }}"><i class="fas fa-clock"></i> Time</label>
+                                    <input type="time" id="interview_time_{{ application.id }}" name="interview_time" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="interview_location_{{ application.id }}"><i class="fas fa-location-dot"></i> Location</label>
+                                <input type="text" id="interview_location_{{ application.id }}" name="interview_location" placeholder="Office address or virtual meeting link" required>
+                            </div>
+                            <button type="submit" class="schedule-btn">
+                                <i class="fas fa-calendar-check"></i> Schedule Interview
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+
+                    <div class="feedback-form">
+                        <h4><i class="fas fa-comment-dots"></i> Add Feedback</h4>
+                        <form action="{{ url_for('app_routes.view_applications_recruiter') }}" method="POST" class="feedback-input-form">
+                            <input type="hidden" name="application_id" value="{{ application.id }}">
+                            <input type="hidden" name="action" value="feedback">
+                            <textarea name="feedback" placeholder="Provide feedback for this candidate..." rows="3"></textarea>
+                            <button type="submit" class="feedback-btn">
+                                <i class="fas fa-paper-plane"></i> Submit Feedback
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-applications">
+            <i class="fas fa-users"></i>
+            <h3>{% if selected_job_id %}No Applications Yet{% else %}Select a Job{% endif %}</h3>
+            <p>{% if selected_job_id %}No candidates have applied for this job yet.{% else %}Choose a job from the dropdown above to view applications.{% endif %}</p>
+            {% if not selected_job_id %}
+            <a href="{{ url_for('app_routes.post_job') }}" class="post-job-btn">
+                <i class="fas fa-plus-circle"></i> Post a New Job
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-briefcase"></i> JobPortal</h4>
+                <p>Connecting talent with opportunity</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('app_routes.recruiter') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('app_routes.post_job') }}">Post Job</a></li>
+                    <li><a href="{{ url_for('app_routes.logout') }}">Logout</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> support@jobportal.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Job Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

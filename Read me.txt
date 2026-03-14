@@ -1,0 +1,6 @@
+Step 1 - open file
+Step 2 - start xampp server MySQL
+step 3 - connect the database 
+step 4 - Install Required python libraries 
+step 5 - run file app.py
+Step 6 - cope the link and run the website

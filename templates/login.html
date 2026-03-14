@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i> Job Portal
+            </div>
+            <ul>
+                <li><a href="{{ url_for('app_routes.index') }}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{{ url_for('app_routes.register_candidate') }}"><i class="fas fa-user-plus"></i> Candidate Registration</a></li>
+                <li><a href="{{ url_for('app_routes.register_recruiter') }}"><i class="fas fa-building"></i> Recruiter Registration</a></li>
+                <li><a href="{{ url_for('app_routes.login') }}" class="active"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-sign-in-alt"></i>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account</p>
+            </div>
+
+            <form action="{{ url_for('app_routes.login') }}" method="POST">
+                <div class="form-group">
+                    <label for="user_type"><i class="fas fa-user-tag"></i> I am a:</label>
+                    <select id="user_type" name="user_type" required>
+                        <option value="candidate">Candidate</option>
+                        <option value="recruiter">Recruiter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password:</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Don't have an account? 
+                    <a href="{{ url_for('app_routes.register_candidate') }}">Register as Candidate</a> or 
+                    <a href="{{ url_for('app_routes.register_recruiter') }}">Register as Recruiter</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-briefcase"></i> Job Portal</h3>
+                    <p>Your gateway to career success.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('app_routes.index') }}">Home</a></li>
+                        <li><a href="{{ url_for('app_routes.register_candidate') }}">Register as Candidate</a></li>
+                        <li><a href="{{ url_for('app_routes.register_recruiter') }}">Register as Recruiter</a></li>
+                        <li><a href="{{ url_for('app_routes.login') }}">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> support@jobportal.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Job Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

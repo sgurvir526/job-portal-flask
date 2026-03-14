@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Update Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/update_info.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-briefcase"></i>
+                JobPortal
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('app_routes.candidate') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('app_routes.apply_for_jobs') }}"><i class="fas fa-search"></i> Browse Jobs</a></li>
+                <li><a href="{{ url_for('app_routes.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1><i class="fas fa-user-edit"></i> Update Your Information</h1>
+            <p>Keep your profile up-to-date to get better job matches</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h2><i class="fas fa-id-card"></i> Personal Information</h2>
+                <p>Update your details to improve your job matching</p>
+            </div>
+
+            <form action="{{ url_for('app_routes.update_info') }}" method="POST" class="update-form">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" value="{{ candidate.name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" value="{{ candidate.email }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" name="password" value="{{ candidate.password }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" id="location" name="location" value="{{ candidate.location }}" placeholder="City, State/Country">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="total_years_experience"><i class="fas fa-calendar-alt"></i> Total Years of Experience</label>
+                        <input type="number" id="total_years_experience" name="total_years_experience" value="{{ candidate.total_years_experience }}" min="0" step="0.5">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-graduation-cap"></i> Professional Details</h3>
+
+                    <div class="form-group">
+                        <label for="skills"><i class="fas fa-tools"></i> Skills</label>
+                        <textarea id="skills" name="skills" rows="4" placeholder="List your technical skills, programming languages, etc.">{{ candidate.skills }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education"><i class="fas fa-graduation-cap"></i> Education</label>
+                        <textarea id="education" name="education" rows="4" placeholder="Your educational background, degrees, certifications">{{ candidate.education }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience"><i class="fas fa-briefcase"></i> Work Experience</label>
+                        <textarea id="experience" name="experience" rows="6" placeholder="Describe your work experience, previous roles, achievements">{{ candidate.experience }}</textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="update-btn">
+                        <i class="fas fa-save"></i> Update Information
+                    </button>
+                    <a href="{{ url_for('app_routes.candidate') }}" class="cancel-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="tips-card">
+            <h3><i class="fas fa-lightbulb"></i> Profile Tips</h3>
+            <ul>
+                <li><i class="fas fa-check"></i> Use specific keywords that match job descriptions</li>
+                <li><i class="fas fa-check"></i> Include measurable achievements in your experience</li>
+                <li><i class="fas fa-check"></i> Keep your location current for relevant opportunities</li>
+                <li><i class="fas fa-check"></i> Regularly update your skills and experience</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-briefcase"></i> JobPortal</h4>
+                <p>Connecting talent with opportunity</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('app_routes.candidate') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('app_routes.apply_for_jobs') }}">Browse Jobs</a></li>
+                    <li><a href="{{ url_for('app_routes.top_jobs') }}">Top Jobs</a></li>
+                    <li><a href="{{ url_for('app_routes.logout') }}">Logout</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> support@jobportal.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Job Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Candidate Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/candidate.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i> Job Portal
+            </div>
+            <ul>
+                <li><a href="{{ url_for('app_routes.candidate') }}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('app_routes.view_top_jobs') }}"><i class="fas fa-star"></i> Top Jobs</a></li>
+                <li><a href="{{ url_for('app_routes.apply_for_jobs') }}"><i class="fas fa-paper-plane"></i> Apply Jobs</a></li>
+                <li><a href="{{ url_for('app_routes.view_applications') }}"><i class="fas fa-file-alt"></i> Applications</a></li>
+                <li><a href="{{ url_for('app_routes.interviews') }}"><i class="fas fa-calendar-alt"></i> Interviews</a></li>
+                <li><a href="{{ url_for('app_routes.update_info') }}"><i class="fas fa-user-edit"></i> Profile</a></li>
+                <li><a href="{{ url_for('app_routes.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="welcome-section">
+                <h1><i class="fas fa-user-circle"></i> Welcome back, {{ candidate.name }}!</h1>
+                <p>Ready to find your next opportunity?</p>
+            </div>
+            <div class="profile-completeness">
+                <div class="completeness-circle">
+                    <span class="percentage">{{ candidate.profile_completeness }}%</span>
+                    <svg width="120" height="120">
+                        <circle cx="60" cy="60" r="50" stroke="#e9ecef" stroke-width="8" fill="none"/>
+                        <circle cx="60" cy="60" r="50" stroke="#6ab04c" stroke-width="8" fill="none"
+                                stroke-dasharray="{{ candidate.profile_completeness * 3.14 }} 314"
+                                transform="rotate(-90 60 60)"/>
+                    </svg>
+                </div>
+                <p>Profile Completeness</p>
+            </div>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <i class="fas fa-paper-plane"></i>
+                <div class="stat-info">
+                    <h3>Applications Sent</h3>
+                    <p class="stat-number">{{ candidate.applications_count or 0 }}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <div class="stat-info">
+                    <h3>Interviews Scheduled</h3>
+                    <p class="stat-number">{{ candidate.interviews_count or 0 }}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-eye"></i>
+                <div class="stat-info">
+                    <h3>Profile Views</h3>
+                    <p class="stat-number">{{ candidate.profile_views or 0 }}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-info">
+                    <h3>Profile Rating</h3>
+                    <p class="stat-number">{{ "%.1f"|format(candidate.rating or 0) }}/5.0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-actions">
+            <div class="action-card">
+                <i class="fas fa-search"></i>
+                <h3>Find Jobs</h3>
+                <p>Discover new opportunities that match your skills</p>
+                <a href="{{ url_for('app_routes.view_top_jobs') }}" class="btn-action">Browse Jobs</a>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-file-alt"></i>
+                <h3>Track Applications</h3>
+                <p>Monitor the status of your job applications</p>
+                <a href="{{ url_for('app_routes.view_applications') }}" class="btn-action">View Applications</a>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-user-edit"></i>
+                <h3>Update Profile</h3>
+                <p>Keep your profile up-to-date to attract employers</p>
+                <a href="{{ url_for('app_routes.update_info') }}" class="btn-action">Update Profile</a>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2><i class="fas fa-clock"></i> Recent Activity</h2>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <i class="fas fa-circle"></i>
+                    <div class="activity-content">
+                        <p>Welcome to your dashboard! Start by updating your profile.</p>
+                        <span class="activity-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-briefcase"></i> Job Portal</h3>
+                    <p>Your gateway to career success.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('app_routes.candidate') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('app_routes.view_top_jobs') }}">Top Jobs</a></li>
+                        <li><a href="{{ url_for('app_routes.apply_for_jobs') }}">Apply Jobs</a></li>
+                        <li><a href="{{ url_for('app_routes.view_applications') }}">Applications</a></li>
+                        <li><a href="{{ url_for('app_routes.interviews') }}">Interviews</a></li>
+                        <li><a href="{{ url_for('app_routes.update_info') }}">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> support@jobportal.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Job Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

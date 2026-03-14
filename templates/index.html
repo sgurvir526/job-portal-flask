@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Search Smarter. Apply Faster. Get Hired.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+    <!-- Simple Background -->
+    <div class="simple-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-briefcase"></i>
+                Job Portal
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('app_routes.index') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('app_routes.register_candidate') }}">Candidate Registration</a></li>
+                <li><a href="{{ url_for('app_routes.register_recruiter') }}">Recruiter Registration</a></li>
+                <li><a href="{{ url_for('app_routes.login') }}">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="welcome-section">
+            <div class="welcome-container">
+                <h1 class="welcome-title">Search Smarter. Apply Faster. Get Hired.</h1>
+                <p class="welcome-subtitle">Your next job is just a click away!</p>
+
+                <div class="action-buttons">
+                    <a href="{{ url_for('app_routes.register_candidate') }}" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Join as Candidate
+                    </a>
+                    <a href="{{ url_for('app_routes.register_recruiter') }}" class="btn btn-secondary">
+                        <i class="fas fa-building"></i> Join as Recruiter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Job Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>
+                            <strong>Sarah K.</strong>
+                            <span>Marketing Coordinator → CMO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="success-card">
+                    <div class="success-image">
+                        <div class="success-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="success-badge">Global Role</div>
+                    </div>
+                    <div class="success-content">
+                        <h3>International Career Move</h3>
+                        <p>"CareerBoost connected me with opportunities worldwide. Now working remotely from Bali!"</p>
+                        <div class="success-author">
+                            <strong>David L.</strong>
+                            <span>Project Manager → Global Operations Lead</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose CareerBoost?</h2>
+                <p>Experience the future of job searching with our cutting-edge platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card premium">
+                    <div class="feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>AI-Powered Matching</h3>
+                    <p>Our advanced AI analyzes your skills and preferences to find the perfect job matches.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card premium">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightning-bolt"></i>
+                    </div>
+                    <h3>Instant Applications</h3>
+                    <p>Apply to multiple jobs with one click. Our smart system handles the rest.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card premium">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Verified Employers</h3>
+                    <p>All companies are thoroughly vetted to ensure quality opportunities.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card premium">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Career Analytics</h3>
+                    <p>Get detailed insights about your job search progress and market trends.</p>
+                    <div class="feature-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Charts Section -->
+    <section class="charts-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Market Insights</h2>
+                <p>Real-time data on job market trends and opportunities</p>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Job Categories</h3>
+                    <canvas id="jobCategoriesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-line"></i> Salary Trends</h3>
+                    <canvas id="salaryTrendsChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Top Locations</h3>
+                    <canvas id="locationsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Success Stories</h2>
+                <p>Hear from professionals who've transformed their careers</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"CareerBoost helped me land my dream job in just 2 weeks! The AI matching was spot on."</p>
+                        <div class="testimonial-author">
+                            <h4>Sarah Johnson</h4>
+                            <span>Senior Developer at TechCorp</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"As a recruiter, this platform has revolutionized how we find top talent. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <h4>Mike Chen</h4>
+                            <span>HR Director at InnovateLabs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Career?</h2>
+                <p>Join thousands of successful professionals who've found their perfect match</p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('app_routes.register_candidate') }}" class="btn-primary large">
+                        <i class="fas fa-rocket"></i>
+                        Get Started Free
+                    </a>
+                    <a href="{{ url_for('app_routes.login') }}" class="btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-rocket"></i> CareerBoost</h3>
+                    <p>Revolutionizing the way talent connects with opportunity.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Platform</h3>
+                    <ul>
+                        <li><a href="#">How it Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CareerBoost. All rights reserved. Made with <i class="fas fa-heart"></i> for job seekers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>
