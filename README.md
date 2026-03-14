@@ -163,9 +163,8 @@ This project is for educational and portfolio purposes.
 
 ## 👨‍💻 Author
 
-[Your Name]
-- LinkedIn: [Your LinkedIn]
-- Email: [Your Email]
+Gurvir Singh
+Email: sgurvir526@gmail.com
 
 ---
 
