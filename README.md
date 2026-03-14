@@ -72,9 +72,6 @@ A full-stack Flask web application featuring intelligent resume-job matching usi
    python app.py
    ```
 
-7. **Access the application**
-   - Open http://localhost:5000 in your browser
-
 ## 🤖 AI/ML Implementation
 
 ### Resume Processing Pipeline
@@ -136,18 +133,6 @@ For production deployment:
 3. Configure environment variables
 4. Set up proper database credentials
 5. Implement security measures
-
-## 📈 Future Enhancements
-
-- [ ] Password hashing and security improvements
-- [ ] Unit and integration testing
-- [ ] Email notifications
-- [ ] Advanced search and filtering
-- [ ] User profile management
-- [ ] Job recommendation system
-- [ ] Admin dashboard
-- [ ] API endpoints
-- [ ] Docker containerization
 
 ## 🤝 Contributing
 
